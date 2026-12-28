@@ -1,0 +1,9 @@
+{
+    "name":  "InventoryEditor",
+    "version_number":  "1.0.0",
+    "website_url":  "https://github.com/xjcteam/InventoryEditor",
+    "description":  "InventoryEditor: edit permanent item stacks and equipment in solo or host multiplayer. Press F8 for presets, favorites and undo. Chinese interface with localized names.",
+    "dependencies":  [
+                         "bbepis-BepInExPack-5.4.2122"
+                     ]
+}

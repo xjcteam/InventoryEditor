@@ -1,0 +1,121 @@
+name: Release
+
+on:
+  push:
+    tags: ['v*.*.*']
+  workflow_dispatch:
+    inputs:
+      version:
+        description: 'Dry run only. Example: v1.0.0'
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  package:
+    runs-on: windows-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '10.0.x'
+
+      - name: Set version from tag in the temporary checkout
+        id: version
+        shell: pwsh
+        env:
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.version || github.ref_name }}
+        run: |
+          if ($env:RELEASE_TAG -cnotmatch '^v(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$') {
+            throw 'Use a stable version tag such as v1.0.0'
+          }
+          $version = $env:RELEASE_TAG.Substring(1)
+          $manifest = Get-Content manifest.json -Raw | ConvertFrom-Json
+          $previous = $manifest.version_number
+          $editor = 'src/InventoryEditor/Editor.cs'
+          $source = Get-Content $editor -Raw
+          $attribute = '[BepInPlugin("xjcteam.inventoryeditor", "InventoryEditor", "' + $previous + '")]'
+          if (!$source.Contains($attribute)) { throw 'Plugin metadata does not match manifest.json' }
+          $source.Replace($attribute, $attribute.Replace($previous, $version)) | Set-Content $editor -Encoding utf8
+          $manifest.version_number = $version
+          $manifest | ConvertTo-Json -Depth 8 | Set-Content manifest.json -Encoding utf8
+          "version=$version" >> $env:GITHUB_OUTPUT
+
+      - name: Restore locked dependencies
+        run: dotnet restore InventoryEditor.sln --locked-mode
+      - name: Build and package
+        run: dotnet build InventoryEditor.sln -c Release --no-restore -p:Version=${{ steps.version.outputs.version }}
+      - name: Run unit tests
+        run: dotnet test InventoryEditor.sln -c Release --no-build
+
+      - name: Verify release archive
+        shell: pwsh
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          $zip = [IO.Compression.ZipFile]::OpenRead("$PWD/bin/InventoryEditor.zip")
+          try {
+            $expected = 'InventoryEditor.dll', 'README.md', 'icon.png', 'manifest.json', 'LICENSE'
+            if (Compare-Object $expected $zip.Entries.FullName -CaseSensitive) { throw 'Unexpected ZIP contents' }
+            foreach ($entry in $zip.Entries) {
+              if (!$entry.Length) { throw "Empty file: $($entry.FullName)" }
+            }
+            $reader = [IO.StreamReader]::new($zip.GetEntry('manifest.json').Open())
+            $manifest = $reader.ReadToEnd() | ConvertFrom-Json
+            $reader.Dispose()
+            if ($manifest.name -cne 'InventoryEditor' -or $manifest.version_number -cne $env:VERSION) {
+              throw 'Incorrect package name or version'
+            }
+            $dll = [Reflection.AssemblyName]::GetAssemblyName("$PWD/bin/InventoryEditor.dll")
+            if ($dll.Version.ToString(3) -ne $env:VERSION) { throw 'Incorrect assembly version' }
+            $icon = [IO.BinaryReader]::new($zip.GetEntry('icon.png').Open())
+            $header = [BitConverter]::ToString($icon.ReadBytes(24))
+            $icon.Dispose()
+            if ($header -ne '89-50-4E-47-0D-0A-1A-0A-00-00-00-0D-49-48-44-52-00-00-01-00-00-00-01-00') {
+              throw 'Expected a 256x256 PNG icon'
+            }
+          } finally { $zip.Dispose() }
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: InventoryEditor-${{ steps.version.outputs.version }}
+          path: bin/InventoryEditor.zip
+          if-no-files-found: error
+
+      - name: Publish GitHub Release
+        if: github.event_name == 'push' && github.ref_type == 'tag' && github.repository == 'xjcteam/InventoryEditor'
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        run: |
+          gh release view $env:RELEASE_TAG --repo $env:GITHUB_REPOSITORY *> $null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:RELEASE_TAG "bin/InventoryEditor.zip" --repo $env:GITHUB_REPOSITORY --clobber
+          } else {
+            gh release create $env:RELEASE_TAG "bin/InventoryEditor.zip" --repo $env:GITHUB_REPOSITORY --verify-tag --title "InventoryEditor $env:RELEASE_TAG" --generate-notes
+          }
+
+      - name: Install Thunderstore CLI
+        run: |
+          dotnet tool install tcli --tool-path .tools --version 0.2.4 --allow-roll-forward
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          if (!(Test-Path -LiteralPath ./.tools/tcli.exe -PathType Leaf)) { throw 'Thunderstore CLI missing' }
+
+      - name: Publish tagged build
+        if: github.event_name == 'push' && github.ref_type == 'tag' && github.repository == 'xjcteam/InventoryEditor'
+        shell: pwsh
+        env:
+          TCLI_AUTH_TOKEN: ${{ secrets.TCLI_AUTH_TOKEN }}
+        run: |
+          if (!$env:TCLI_AUTH_TOKEN) { throw 'Add TCLI_AUTH_TOKEN as a repository or organization Actions secret first.' }
+          ./.tools/tcli.exe publish --tcli-directory "$env:RUNNER_TEMP/tcli" --file bin/InventoryEditor.zip --config-path Thunderstore/thunderstore.toml

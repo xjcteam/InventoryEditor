@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "07 疾风追魂·冲刺索敌",
+  "equipment": "",
+  "items": [
+    {
+      "id": "SprintWisp",
+      "count": 4
+    },
+    {
+      "id": "Hoof",
+      "count": 5
+    },
+    {
+      "id": "SprintBonus",
+      "count": 4
+    },
+    {
+      "id": "SprintArmor",
+      "count": 3
+    },
+    {
+      "id": "JumpBoost",
+      "count": 1
+    },
+    {
+      "id": "Feather",
+      "count": 2
+    },
+    {
+      "id": "Missile",
+      "count": 2
+    },
+    {
+      "id": "IgniteOnKill",
+      "count": 2
+    },
+    {
+      "id": "BarrierOnKill",
+      "count": 2
+    }
+  ]
+}

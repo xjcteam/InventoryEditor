@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "06 贴身重拳·近战屏障",
+  "equipment": "",
+  "items": [
+    {
+      "id": "NearbyDamageBonus",
+      "count": 5
+    },
+    {
+      "id": "ArmorPlate",
+      "count": 4
+    },
+    {
+      "id": "Bear",
+      "count": 5
+    },
+    {
+      "id": "BarrierOnKill",
+      "count": 4
+    },
+    {
+      "id": "Knurl",
+      "count": 2
+    },
+    {
+      "id": "Icicle",
+      "count": 1
+    },
+    {
+      "id": "Medkit",
+      "count": 3
+    },
+    {
+      "id": "Hoof",
+      "count": 3
+    },
+    {
+      "id": "Feather",
+      "count": 1
+    }
+  ]
+}

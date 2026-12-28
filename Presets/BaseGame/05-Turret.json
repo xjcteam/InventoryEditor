@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "05 真菌堡垒·炮台治疗",
+  "equipment": "",
+  "items": [
+    {
+      "id": "Mushroom",
+      "count": 8
+    },
+    {
+      "id": "IncreaseHealing",
+      "count": 1
+    },
+    {
+      "id": "NovaOnHeal",
+      "count": 1
+    },
+    {
+      "id": "BarrierOnOverHeal",
+      "count": 1
+    },
+    {
+      "id": "FlatHealth",
+      "count": 5
+    },
+    {
+      "id": "ArmorPlate",
+      "count": 3
+    },
+    {
+      "id": "Syringe",
+      "count": 4
+    },
+    {
+      "id": "Missile",
+      "count": 2
+    },
+    {
+      "id": "Hoof",
+      "count": 2
+    }
+  ]
+}

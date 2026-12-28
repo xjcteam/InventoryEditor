@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "08 技能循环·多重充能",
+  "equipment": "",
+  "items": [
+    {
+      "id": "AlienHead",
+      "count": 2
+    },
+    {
+      "id": "UtilitySkillMagazine",
+      "count": 1
+    },
+    {
+      "id": "SecondarySkillMagazine",
+      "count": 4
+    },
+    {
+      "id": "Bandolier",
+      "count": 4
+    },
+    {
+      "id": "StunChanceOnHit",
+      "count": 2
+    },
+    {
+      "id": "Syringe",
+      "count": 3
+    },
+    {
+      "id": "Hoof",
+      "count": 3
+    },
+    {
+      "id": "Feather",
+      "count": 2
+    },
+    {
+      "id": "Bear",
+      "count": 3
+    }
+  ]
+}

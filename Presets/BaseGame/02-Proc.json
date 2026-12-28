@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "02 导弹闪电·连锁触发",
+  "equipment": "",
+  "items": [
+    {
+      "id": "Syringe",
+      "count": 7
+    },
+    {
+      "id": "Missile",
+      "count": 4
+    },
+    {
+      "id": "ChainLightning",
+      "count": 3
+    },
+    {
+      "id": "BounceNearby",
+      "count": 2
+    },
+    {
+      "id": "Clover",
+      "count": 1
+    },
+    {
+      "id": "StickyBomb",
+      "count": 4
+    },
+    {
+      "id": "Seed",
+      "count": 3
+    },
+    {
+      "id": "Hoof",
+      "count": 3
+    },
+    {
+      "id": "Feather",
+      "count": 1
+    }
+  ]
+}

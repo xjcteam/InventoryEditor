@@ -1,0 +1,5 @@
+﻿<Project>
+  <PropertyGroup>
+    <Profile>$(APPDATA)\r2modmanPlus-local\RiskOfRain2\profiles\Default</Profile>
+  </PropertyGroup>
+</Project>

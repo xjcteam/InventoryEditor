@@ -1,0 +1,10 @@
+﻿<Project>
+  <Import Project="Directory.Build.local.props" Condition="Exists('$(MSBuildThisFileDirectory)Directory.Build.local.props')" />
+  <PropertyGroup>
+    <InventoryEditorRoot>$(MSBuildThisFileDirectory)</InventoryEditorRoot>
+    <Profile Condition="'$(Profile)'==''">$(APPDATA)\r2modmanPlus-local\RiskOfRain2\profiles\Default</Profile>
+    <BepInExDir>$(Profile)\BepInEx</BepInExDir>
+    <RestorePackagesWithLockFile>true</RestorePackagesWithLockFile>
+    <LangVersion>latest</LangVersion>
+  </PropertyGroup>
+</Project>

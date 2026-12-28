@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "03 冰火双环·一击爆发",
+  "equipment": "",
+  "items": [
+    {
+      "id": "Crowbar",
+      "count": 6
+    },
+    {
+      "id": "IceRing",
+      "count": 4
+    },
+    {
+      "id": "FireRing",
+      "count": 4
+    },
+    {
+      "id": "BossDamageBonus",
+      "count": 4
+    },
+    {
+      "id": "Behemoth",
+      "count": 1
+    },
+    {
+      "id": "Hoof",
+      "count": 3
+    },
+    {
+      "id": "Feather",
+      "count": 2
+    },
+    {
+      "id": "BarrierOnKill",
+      "count": 2
+    }
+  ]
+}

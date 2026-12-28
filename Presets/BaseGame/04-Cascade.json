@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "name": "04 汽油鬼火·连环清场",
+  "equipment": "",
+  "items": [
+    {
+      "id": "IgniteOnKill",
+      "count": 5
+    },
+    {
+      "id": "ExplodeOnDeath",
+      "count": 4
+    },
+    {
+      "id": "Dagger",
+      "count": 1
+    },
+    {
+      "id": "Crowbar",
+      "count": 3
+    },
+    {
+      "id": "BarrierOnKill",
+      "count": 4
+    },
+    {
+      "id": "Tooth",
+      "count": 3
+    },
+    {
+      "id": "Hoof",
+      "count": 3
+    },
+    {
+      "id": "Feather",
+      "count": 1
+    }
+  ]
+}

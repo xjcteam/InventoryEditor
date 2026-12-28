@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "name": "01 暴击流血·收割者",
+  "equipment": "",
+  "items": [
+    {
+      "id": "CritGlasses",
+      "count": 9
+    },
+    {
+      "id": "AttackSpeedOnCrit",
+      "count": 3
+    },
+    {
+      "id": "HealOnCrit",
+      "count": 3
+    },
+    {
+      "id": "Syringe",
+      "count": 6
+    },
+    {
+      "id": "BleedOnHitAndExplode",
+      "count": 1
+    },
+    {
+      "id": "ArmorReductionOnHit",
+      "count": 1
+    },
+    {
+      "id": "Hoof",
+      "count": 3
+    },
+    {
+      "id": "Feather",
+      "count": 1
+    },
+    {
+      "id": "Bear",
+      "count": 2
+    }
+  ]
+}
