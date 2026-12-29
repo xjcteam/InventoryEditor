@@ -1,6 +1,6 @@
 # InventoryEditor
 
-**In-game item and equipment editor for Risk of Rain 2 · Version 1.0.0**
+**In-game item and equipment editor for Risk of Rain 2 · Version 1.0.1**
 
 Edit permanent item stacks and the active equipment slot in a solo run or in a multiplayer session that you host. Press **F8** to open or close the editor. The panel uses Chinese labels; item names and descriptions follow the game language.
 
@@ -20,11 +20,11 @@ Edit permanent item stacks and the active equipment slot in a solo run or in a m
 - Risk of Rain 2 and BepInEx 5. The declared dependency is `BepInExPack 5.4.2122`.
 - Solo runs, or multiplayer rooms hosted by the local player.
 - Joining someone else's room, dedicated servers and multiple local players on one machine are unsupported.
-- [Risk of Options](https://thunderstore.io/c/riskofrain2/p/Rune580/Risk_Of_Options/) is optional.
+- [Risk of Options](https://github.com/Rune580/RiskOfOptions) is optional.
 
 ### Installation
 
-When the package is available on Thunderstore, install through Thunderstore or a compatible mod manager and launch the game with mods enabled. The GitHub Release ZIP can be imported locally or installed manually by extracting it to `BepInEx/plugins/InventoryEditor/`. Keep only one `InventoryEditor.dll`; exit the game before upgrading. The plugin ID is `xjcteam.inventoryeditor`.
+Download `InventoryEditor.zip` from the GitHub Releases page, extract it to `BepInEx/plugins/InventoryEditor/`, and launch the game with mods enabled. Keep only one `InventoryEditor.dll`; exit the game before upgrading. The plugin ID is `xjcteam.inventoryeditor`.
 
 ### Quick start
 
@@ -101,7 +101,7 @@ InventoryEditor 是《雨中冒险 2》的游戏内物品与主动装备编辑�
 
 ### 安装与要求
 
-商店上架后，可在 Thunderstore 或 r2modman 等兼容的模组管理器中安装。GitHub Release 的 ZIP 也可通过管理器本地导入，或手动解压到 `BepInEx/plugins/InventoryEditor/`，再以模组模式启动游戏。升级前退出游戏，同一配置中只保留一份 `InventoryEditor.dll`。需要 BepInEx 5（清单依赖 `BepInExPack 5.4.2122`）；Risk of Options 是可选的设置界面。仅支持单人或自己主持的多人房间，不支持加入他人房间、专用服务器和同机多名本地玩家。
+从 GitHub Releases 下载 `InventoryEditor.zip` 并解压到 `BepInEx/plugins/InventoryEditor/`，再以模组模式启动游戏。升级前退出游戏，同一配置中只保留一份 `InventoryEditor.dll`。需要 BepInEx 5（清单依赖 `BepInExPack 5.4.2122`）；Risk of Options 是可选的设置界面。仅支持单人或自己主持的多人房间，不支持加入他人房间、专用服务器和同机多名本地玩家。
 
 ### 快速上手
 

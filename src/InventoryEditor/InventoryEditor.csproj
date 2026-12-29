@@ -1,7 +1,7 @@
 <Project Sdk="Microsoft.NET.Sdk">
   <PropertyGroup>
     <TargetFramework>netstandard2.1</TargetFramework>
-    <Version>1.0.0</Version>
+    <Version>1.0.1</Version>
     <IsPackable>false</IsPackable>
     <DefineConstants Condition="'$(EnableOptions)'!='false'">$(DefineConstants);RISK_OF_OPTIONS</DefineConstants>
   </PropertyGroup>
@@ -15,16 +15,16 @@
   <ItemGroup>
     <InternalsVisibleTo Include="InventoryEditor.Tests" />
     <EmbeddedResource Include="Resources\Pinyin.txt" LogicalName="Pinyin.txt" />
-    <None Include="$(InventoryEditorRoot)manifest.json;$(InventoryEditorRoot)Thunderstore\README.md;$(InventoryEditorRoot)Thunderstore\icon.png;$(InventoryEditorRoot)LICENSE" Link="%(Filename)%(Extension)" />
+    <None Include="$(InventoryEditorRoot)manifest.json;$(InventoryEditorRoot)Package\README.md;$(InventoryEditorRoot)Package\icon.png;$(InventoryEditorRoot)LICENSE" Link="%(Filename)%(Extension)" />
   </ItemGroup>
   <Target Name="PackagePlugin" AfterTargets="Build" Condition="'$(DesignTimeBuild)'!='true'">
     <PropertyGroup>
-      <Staging>$(IntermediateOutputPath)thunderstore\</Staging>
+      <Staging>$(IntermediateOutputPath)package\</Staging>
       <Dist>$(InventoryEditorRoot)bin\</Dist>
     </PropertyGroup>
     <MakeDir Directories="$(Dist);$(Staging)" />
     <Copy SourceFiles="$(TargetPath)" DestinationFolder="$(Dist)" />
-    <Copy SourceFiles="$(TargetPath);$(InventoryEditorRoot)manifest.json;$(InventoryEditorRoot)Thunderstore\README.md;$(InventoryEditorRoot)Thunderstore\icon.png;$(InventoryEditorRoot)LICENSE" DestinationFolder="$(Staging)" />
+    <Copy SourceFiles="$(TargetPath);$(InventoryEditorRoot)manifest.json;$(InventoryEditorRoot)Package\README.md;$(InventoryEditorRoot)Package\icon.png;$(InventoryEditorRoot)LICENSE" DestinationFolder="$(Staging)" />
     <ZipDirectory SourceDirectory="$(Staging)" DestinationFile="$(Dist)InventoryEditor.zip" Overwrite="true" />
   </Target>
 </Project>

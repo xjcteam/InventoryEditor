@@ -1,6 +1,6 @@
 # InventoryEditor
 
-<img align="right" width="112" height="112" src="Thunderstore/icon.png" alt="InventoryEditor 图标">
+<img align="right" width="112" height="112" src="Package/icon.png" alt="InventoryEditor 图标">
 
 [![最新版本](https://img.shields.io/github/v/release/xjcteam/InventoryEditor?display_name=tag&sort=semver&style=flat-square)](https://github.com/xjcteam/InventoryEditor/releases/latest)
 [![BepInEx 5](https://img.shields.io/badge/BepInEx-5.x-5b6eae?style=flat-square)](https://github.com/BepInEx/BepInEx)
@@ -10,7 +10,7 @@ InventoryEditor 是《雨中冒险 2》（Risk of Rain 2）的游戏内物品与
 
 插件界面为中文，物品名称与描述跟随游戏语言。它只调整本局内存中的永久层数与主动装备，不会直接修改临时层数或磁盘存档。
 
-**当前版本：v1.0.0** · [下载](https://github.com/xjcteam/InventoryEditor/releases/latest) · [问题反馈](https://github.com/xjcteam/InventoryEditor/issues)
+**当前版本：v1.0.1** · [下载](https://github.com/xjcteam/InventoryEditor/releases/latest) · [问题反馈](https://github.com/xjcteam/InventoryEditor/issues)
 
 ## 目录
 
@@ -56,13 +56,9 @@ InventoryEditor 是《雨中冒险 2》（Risk of Rain 2）的游戏内物品与
 
 ## 安装
 
-本项目的正式发布包位于 [GitHub Releases](https://github.com/xjcteam/InventoryEditor/releases)。下载 `InventoryEditor.zip` 后，可通过模组管理器本地导入，或按下文手动安装。商店发布渠道如尚未开放，不影响 GitHub 发布包的使用。
+本项目仅通过 [GitHub Releases](https://github.com/xjcteam/InventoryEditor/releases) 发布。下载 `InventoryEditor.zip` 后，按以下步骤手动安装。
 
-### 使用模组管理器
-
-如果 r2modman 等管理器支持本地导入 Thunderstore 格式的 ZIP，可将下载的 `InventoryEditor.zip` 导入当前配置，再以模组模式启动游戏。管理器不提供本地导入时，请使用手动安装。`Risk of Options` 是可选依赖。
-
-### 手动安装
+### 安装步骤
 
 1. 确认已安装 BepInEx 5，并且游戏能以模组模式启动。
 2. 从 [GitHub Releases](https://github.com/xjcteam/InventoryEditor/releases) 下载 `InventoryEditor.zip`；也可以使用本地构建的 `bin/InventoryEditor.zip`。
@@ -212,7 +208,7 @@ InventoryEditor 是《雨中冒险 2》（Risk of Rain 2）的游戏内物品与
 
 ```text
 .
-├── .github/workflows/       # 标签触发的构建、GitHub Release 与 Thunderstore 发布工作流
+├── .github/workflows/       # 标签触发的构建、测试与 GitHub Release 发布工作流
 ├── Presets/BaseGame/        # 8 套基础游戏预设示例（不随 ZIP 发布）
 ├── src/InventoryEditor/      # 插件源码（netstandard2.1）
 │   ├── Core/                # 预设规则、房主权限、撤销与状态逻辑
@@ -220,11 +216,11 @@ InventoryEditor 是《雨中冒险 2》（Risk of Rain 2）的游戏内物品与
 │   ├── UI/                  # 面板、列表、窗口和预设界面
 │   └── Resources/           # 内置拼音数据
 ├── tests/InventoryEditor.Tests/ # xUnit 单元测试（net10.0）
-├── Thunderstore/            # 双语商店说明、图标与 tcli 配置
+├── Package/                 # 发布包内的双语 README、图标与打包资源
 ├── build.ps1                # 本地构建、测试与部署脚本
 ├── Directory.Build.props    # 构建属性和本机配置入口
 ├── LICENSE                  # MIT License
-├── manifest.json            # Thunderstore 包清单
+├── manifest.json            # 发布包清单
 └── InventoryEditor.sln       # 解决方案
 ```
 
@@ -238,7 +234,7 @@ dotnet build InventoryEditor.sln -c Release --no-restore
 dotnet test InventoryEditor.sln -c Release --no-build
 ```
 
-首次还原依赖需要联网；升级依赖后运行 `dotnet restore --force-evaluate`，并检查两份 `packages.lock.json` 的变更。MSBuild 会把 `InventoryEditor.dll` 和 `InventoryEditor.zip` 输出到 `bin/`，Debug 与 Release 共用该目录。ZIP 包含插件 DLL、`manifest.json`、`icon.png`、双语商店说明 `Thunderstore/README.md` 和 `LICENSE`。
+首次还原依赖需要联网；升级依赖后运行 `dotnet restore --force-evaluate`，并检查两份 `packages.lock.json` 的变更。MSBuild 会把 `InventoryEditor.dll` 和 `InventoryEditor.zip` 输出到 `bin/`，Debug 与 Release 共用该目录。ZIP 包含插件 DLL、`manifest.json`、`icon.png`、双语说明 `Package/README.md` 和 `LICENSE`。
 
 默认编入 Risk of Options 集成，运行时仅在插件存在时启用；使用 `-NoOptions` 可构建不含该集成的调试版本。
 

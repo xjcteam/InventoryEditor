@@ -9,7 +9,7 @@ using UnityEngine.Networking;
 namespace InventoryEditor
 {
     [BepInDependency("com.rune580.riskofoptions",BepInDependency.DependencyFlags.SoftDependency)]
-    [BepInPlugin("xjcteam.inventoryeditor", "InventoryEditor", "1.0.0")]
+    [BepInPlugin("xjcteam.inventoryeditor", "InventoryEditor", "1.0.1")]
     public sealed partial class Editor : BaseUnityPlugin
     {
         readonly List<ItemDef> items = new List<ItemDef>();
